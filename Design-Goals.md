@@ -1,4 +1,4 @@
-This page enumerates goals of this project.
+This page enumerates some of the key goals of this project.
 
 * Remote development
   * It would be really cool if robot code could be designed iteratively, while working in one's preferred development environment. The idea here is that the RoboRIO is loaded with generic code that provides a remote procedure call interface to all of the low-level functionality. The robot control code, then could run remotely, communicating via Wifi or ethernet during development. The robot control code would issue remote procedure calls to the RoboRIO, and the RoboRIO could also potentially issue remote procedure calls back to the control code upon any asynchronous events occurring on the RoboRIO.
