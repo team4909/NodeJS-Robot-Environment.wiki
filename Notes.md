@@ -1,0 +1,2 @@
+* One possible place to implement the remote procedure call interface is where the Java/C++ interface occurs. This would be accomplished by implementing each of the functions in `allwpilib.git/hal/src/main/native/cpp/jni/*` as remote procedure call server-side functions.
+  * There do not appear to be any methods therein which use generate events. Rather, they are all immediately-returning functions with values obtained from the C++ side, or functions that manipulate values on the C++ side.
