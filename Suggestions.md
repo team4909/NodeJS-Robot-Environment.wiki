@@ -5,7 +5,7 @@ BB: Just thinking about the "boilerplate" lifecycle example() I think we can lea
 BB: I would love to see an implementation of the wpilib HAL that works on a Raspberry PI. What is the smallest set of hardware that we could add to a PI to have a functional robot controller?
 
 BB: Rough concept of what robot code might look like:
-```
+```javascript
 const ELEV_PWM_PORT = 1;
 
 const ELEV_DIO_TOP = 1;
