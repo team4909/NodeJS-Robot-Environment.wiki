@@ -12,11 +12,11 @@ Step 2: Acquire NodeJS source code https://nodejs.org/en/download/
 2. `tar xf node-v10.14.2.tar.gz`
 3. `cd node-v10.14.2`
 
-Step 3: Build
-1. `CC="/usr/bin/arm-frc-linux-gnueabi-gcc" CXX="/usr/bin/arm-frc-linux-gnueabi-g++" ./configure`
-2. `CC="/usr/bin/arm-frc-linux-gnueabi-gcc" CXX="/usr/bin/arm-frc-linux-gnueabi-g++" make -j4`
-3. *Witness epic failure*
+Step 3: Dependencies
+1. sudo apt-get install gcc-multilib g++-multilib libc6-dev-i386
 
+
+Step 4: Build
 
 This article gives a good start
 https://chrislea.com/2018/08/20/cross-compiling-node-js-for-arm-on-ubuntu/
