@@ -13,7 +13,8 @@ const ELEV_DIO_LOW = 2;
 
 //really should be a singleton...
 //never going to have more than one elevator subsystem
-// djl -- there could be, or it could be multi-stage That said...
+// djl -- There could be. Or the elevator could be multi-stage. 
+// That said, let's make it a singleton...
 class ElevatorSubsystem 
 {
   #instance;
