@@ -13,19 +13,27 @@ const ELEV_DIO_LOW = 2;
 
 //really should be a singleton...
 //never going to have more than one elevator subsystem
-class ElevatorSubsystem {
-	constructor(){
+// djl -- there could be, or it could be multi-stage
+class ElevatorSubsystem 
+{
+	constructor()
+        {
 		this.controller = new SpeedController(ELEV_PWM_PORT);
 		this.topLimit = new DigitalIO(ELEV_DIO_TOP);
 		this.lowLimit = new DigitalIO(ELEV_DIO_LOW);
 	}
-	moveUp(speed=1) {
-		if (!this.topLimit.get()) {
+
+	moveUp(speed=1) 
+        {
+		if (! this.topLimit.get()) 
+                {
 			this.controller.set(speed);
-			this.topLimit.on('pressed', this.stop())
+			this.topLimit.on('pressed', this.stop)
 		}
 	}
-	stop(){
+
+	stop()
+        {
 		this.ontroller.set(0);
 	}
 }
@@ -33,5 +41,7 @@ class ElevatorSubsystem {
 const Elevator = new ElevatorSubsystem();
 const js1 = new JoyStick(1);
 
-js1.btn.x.on('keydown', Elevator.moveUp()).on('keydown', Elevator.stop())
+js1.btn.x
+  .on('keydown', Elevator.moveUp)
+  .on('keyup', Elevator.stop);
 ```
