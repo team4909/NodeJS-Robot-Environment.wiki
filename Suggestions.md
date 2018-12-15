@@ -28,7 +28,7 @@ class ElevatorSubsystem
 		if (! this.topLimit.get()) 
                 {
 			this.controller.set(speed);
-			this.topLimit.on('pressed', this.stop)
+			this.topLimit.on('pressed', () => this.stop);
 		}
 	}
 
@@ -38,10 +38,10 @@ class ElevatorSubsystem
 	}
 }
 
-const Elevator = new ElevatorSubsystem();
+const elevator = new ElevatorSubsystem();
 const js1 = new JoyStick(1);
 
 js1.btn.x
-  .on('keydown', Elevator.moveUp)
-  .on('keyup', Elevator.stop);
+  .on('keydown', () => elevator.moveUp())
+  .on('keyup',   () => elevator.stop());
 ```
