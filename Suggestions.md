@@ -34,7 +34,7 @@ class ElevatorSubsystem
 
 	stop()
         {
-		this.ontroller.set(0);
+		this.controller.set(0);
 	}
 }
 
