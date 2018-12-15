@@ -15,7 +15,7 @@ Step 2: Acquire NodeJS source code https://nodejs.org/en/download/
 Step 3: Build
 1. `CC="/usr/bin/arm-frc-linux-gnueabi-gcc" CXX="/usr/bin/arm-frc-linux-gnueabi-g++" ./configure`
 2. `CC="/usr/bin/arm-frc-linux-gnueabi-gcc" CXX="/usr/bin/arm-frc-linux-gnueabi-g++" make -j4`
-3. Witness epic failure
+3. *Witness epic failure*
 
 
 This article gives a good start
@@ -23,6 +23,13 @@ https://chrislea.com/2018/08/20/cross-compiling-node-js-for-arm-on-ubuntu/
 
 sudo apt-get install libc6-dev-i386 gcc-multilib g++-multilib
 
-```CC=arm-frc-linux-gnueabi-gcc CXX=arm-frc-linux-gnueabi-g++ CC_host="gcc -m32" CXX_host="g++ -m32" \
+```
+
+CC=arm-frc-linux-gnueabi-gcc CXX=arm-frc-linux-gnueabi-g++ CC_host="gcc -m32" CXX_host="g++ -m32" \
  ./configure --prefix=../install --dest-cpu=arm --cross-compiling --dest-os=linux \
- --with-arm-float-abi=hard --with-arm-fpu=vfpv3```
+ --with-arm-float-abi=softfp --with-arm-fpu=vfpv3
+
+```
+
+possibly of interest (but old)
+ https://gist.github.com/Gioyik/7895192
