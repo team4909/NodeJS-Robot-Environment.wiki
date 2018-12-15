@@ -30,7 +30,7 @@ class ElevatorSubsystem
     this.topLimit = new DigitalIO(ELEV_DIO_TOP);
     this.lowLimit = new DigitalIO(ELEV_DIO_LOW);
 
-    #instance = this;
+    this.#instance = this;
   }
 
   moveUp(speed=1) 
