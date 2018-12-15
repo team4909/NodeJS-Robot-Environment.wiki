@@ -13,29 +13,38 @@ const ELEV_DIO_LOW = 2;
 
 //really should be a singleton...
 //never going to have more than one elevator subsystem
-// djl -- there could be, or it could be multi-stage
+// djl -- there could be, or it could be multi-stage That said...
 class ElevatorSubsystem 
 {
-	constructor()
-        {
-		this.controller = new SpeedController(ELEV_PWM_PORT);
-		this.topLimit = new DigitalIO(ELEV_DIO_TOP);
-		this.lowLimit = new DigitalIO(ELEV_DIO_LOW);
-	}
+  #instance;
 
-	moveUp(speed=1) 
-        {
-		if (! this.topLimit.get()) 
-                {
-			this.controller.set(speed);
-			this.topLimit.on('pressed', () => this.stop);
-		}
-	}
+  constructor()
+  {
+    if (#instance)
+    {
+      return #instance;
+    }
 
-	stop()
-        {
-		this.controller.set(0);
-	}
+    this.controller = new SpeedController(ELEV_PWM_PORT);
+    this.topLimit = new DigitalIO(ELEV_DIO_TOP);
+    this.lowLimit = new DigitalIO(ELEV_DIO_LOW);
+
+    #instance = this;
+  }
+
+  moveUp(speed=1) 
+  {
+    if (! this.topLimit.get()) 
+    {
+      this.controller.set(speed);
+      this.topLimit.on('pressed', () => this.stop);
+    }
+  }
+
+  stop()
+  {
+    this.controller.set(0);
+  }
 }
 
 const elevator = new ElevatorSubsystem();
