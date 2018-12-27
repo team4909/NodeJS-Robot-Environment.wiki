@@ -9,3 +9,8 @@ This page enumerates some of the key goals of this project.
 * Easy debugging
   * With the Remote development feature described above, since the robot control code is running in NodeJS on the development computer, it would be easy to serve a web page to a browser, that provides control state. This may be instead of the monitoring features available on the Driver Station, or in addition to. Much of this could be automated and controlled via configuration.
 
+* Minimal Learning Curve / In-depth Documentation
+  * As far as BMHS goes, most of our CS curriculum revolves around Java and Python, so shifting to JavaScript could increase the learning curve for certain students while also alienating them from other pre-existing resources in the FRC community. This could be mitigated with well-written documentation.
+
+
+
